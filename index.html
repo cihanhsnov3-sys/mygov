@@ -37,7 +37,7 @@
       display: flex;
     }
 
-       /* 1-Cİ EKRAN: İKON */
+    /* 1-Cİ EKRAN: İKON */
     #screen-1 {
       background: linear-gradient(160deg, #2b8a9e, #5ca4e6);
       align-items: center;
@@ -94,21 +94,28 @@
       font-size: 18px;
       font-weight: 600;
     }
- 
 
     /* 2-Cİ EKRAN: ANA SƏHİFƏ */
     #screen-2 {
       background: #0a0c10;
       color: #ffffff;
-      padding: 16px;
-      gap: 20px;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .home-header {
+      padding: 12px 16px 10px;
+      background: #0a0c10;
+      z-index: 10;
+      flex-shrink: 0;
     }
 
     .top-bar {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-top: 8px;
     }
 
     .search-box {
@@ -133,7 +140,40 @@
       font-size: 16px;
     }
 
+    .home-scroll {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 8px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: none;
+    }
+
+    .home-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* KART KARUSELİ */
+    .cards-carousel {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+      flex-shrink: 0;
+    }
+
+    .cards-carousel::-webkit-scrollbar {
+      display: none;
+    }
+
     .id-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
       background: linear-gradient(135deg, #e8eef7, #dce7f7);
       border-radius: 22px;
       overflow: hidden;
@@ -142,11 +182,10 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
       border: none;
       text-align: left;
-      width: 100%;
     }
 
     .id-card:active {
-      transform: scale(0.98);
+      transform: scale(0.99);
     }
 
     .id-card-body {
@@ -161,7 +200,7 @@
 
     .id-card-content {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
     }
 
@@ -199,6 +238,7 @@
 
     .id-info {
       flex: 1;
+      min-width: 0;
     }
 
     .id-label {
@@ -212,6 +252,29 @@
       font-weight: 700;
       margin-bottom: 10px;
       color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .copy-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1d4ed8;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .qr-bar {
@@ -223,10 +286,31 @@
       font-weight: 600;
     }
 
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: -6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #334155;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 18px;
+      border-radius: 999px;
+      background: #60a5fa;
+    }
+
     .section-title {
       font-size: 20px;
       font-weight: 700;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .grid-2 {
@@ -262,15 +346,66 @@
     .banner {
       background: linear-gradient(120deg, #1d4ed8, #3b82f6);
       border-radius: 18px;
-      padding: 18px;
+      padding: 20px 18px;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.4;
-      font-weight: 600;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .banner-heart {
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .selected-card {
+      background: #14171f;
+      border: 1px solid #222633;
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .plus-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #1c2438;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .selected-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .selected-sub {
+      font-size: 13px;
+      color: #94a3b8;
+      line-height: 1.3;
+    }
+
+    .home-footer {
+      padding: 8px 16px 14px;
+      background: #0a0c10;
+      flex-shrink: 0;
     }
 
     .bottom-nav {
-      margin-top: auto;
       background: #14171f;
       border: 1px solid #232734;
       border-radius: 28px;
@@ -290,7 +425,7 @@
     #screen-3 {
       background: #0a0c10;
       color: #ffffff;
-      padding: 16px;
+      padding: 16px 16px 32px;
       gap: 16px;
     }
 
@@ -390,6 +525,83 @@
       color: #f8fafc;
       line-height: 1.35;
     }
+
+    .extra-card {
+      background: #12151c;
+      border: 1px solid #1e222d;
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+
+    .extra-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+
+    .signature-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 78px;
+    }
+
+    .signature-box svg {
+      width: 150px;
+      height: 58px;
+    }
+
+    .org-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .org-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1d222d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 22px;
+    }
+
+    .org-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -407,56 +619,107 @@
 
   <!-- 2-Cİ EKRAN: ANA SƏHİFƏ -->
   <div id="screen-2" class="screen">
-    <div class="top-bar">
-      <div class="search-box">🔍 Axtar</div>
-      <div class="top-icon">👁</div>
-      <div class="top-icon">✉</div>
-      <div class="top-icon">🔔</div>
+    <div class="home-header">
+      <div class="top-bar">
+        <div class="search-box">🔍 Axtar</div>
+        <div class="top-icon">👁</div>
+        <div class="top-icon">✉</div>
+        <div class="top-icon">🔔</div>
+      </div>
     </div>
 
-    <div class="id-card" id="open-id">
-      <div class="id-card-body">
-        <div class="id-card-title">Şəxsiyyət vəsiqəsi</div>
-        <div class="id-card-content">
-          <label class="avatar-placeholder" onclick="event.stopPropagation()">
-            <img class="id-photo-view" src="" alt="Şəkil" />
-            <span class="id-photo-text">Şəkil seç</span>
-            <input type="file" class="id-photo-input" accept="image/*" style="display:none;" />
-          </label>
-          <div class="id-info">
-            <div class="id-label">FİN</div>
-            <div class="id-value">7940QF4</div>
-            <div class="id-label">Vəsiqənin nömrəsi</div>
-            <div class="id-value">AA7149335</div>
+    <div class="home-scroll">
+      <div class="cards-carousel" id="cards-carousel">
+        <!-- KART 1: ŞƏXSİYYƏT VƏSİQƏSİ -->
+        <div class="id-card" id="open-id">
+          <div class="id-card-body">
+            <div class="id-card-title">Şəxsiyyət vəsiqəsi</div>
+            <div class="id-card-content">
+              <label class="avatar-placeholder" onclick="event.stopPropagation()">
+                <img class="id-photo-view" src="" alt="Şəkil" />
+                <span class="id-photo-text">Şəkil seç</span>
+                <input type="file" class="id-photo-input" accept="image/*" style="display:none;" />
+              </label>
+              <div class="id-info">
+                <div class="id-label">FİN</div>
+                <div class="id-value">7940QF4</div>
+                <div class="id-label">Vəsiqənin nömrəsi</div>
+                <div class="id-value">AA7149335</div>
+              </div>
+              <div class="copy-col" onclick="event.stopPropagation()">
+                <button class="copy-btn" type="button" data-copy="7940QF4" title="FİN kopyala">⧉</button>
+                <button class="copy-btn" type="button" data-copy="AA7149335" title="Nömrə kopyala">⧉</button>
+              </div>
+            </div>
           </div>
+          <div class="qr-bar">⌘ QR paylaş</div>
+        </div>
+
+        <!-- KART 2: TƏLƏBƏ KARTI -->
+        <div class="id-card" id="student-card">
+          <div class="id-card-body">
+            <div class="id-card-title">Tələbə kartı</div>
+            <div class="id-card-content">
+              <div class="avatar-placeholder">
+                <img class="id-photo-view" src="" alt="Şəkil" />
+                <span class="id-photo-text">Şəkil seç</span>
+              </div>
+              <div class="id-info">
+                <div class="id-label">Soyadı, adı</div>
+                <div class="id-value">HƏSƏNOV CİHAN</div>
+                <div class="id-label">Təhsil səviyyəsi</div>
+                <div class="id-value">Bakalavriat</div>
+              </div>
+              <div class="copy-col" onclick="event.stopPropagation()">
+                <button class="copy-btn" type="button" data-copy="HƏSƏNOV CİHAN" title="Adı kopyala">⧉</button>
+                <button class="copy-btn" type="button" data-copy="Bakalavriat" title="Səviyyəni kopyala">⧉</button>
+              </div>
+            </div>
+          </div>
+          <div class="qr-bar">⌘ QR paylaş</div>
         </div>
       </div>
-      <div class="qr-bar">QR paylaş</div>
-    </div>
 
-    <div class="section-title">Məlumat paylaşımı</div>
-    <div class="grid-2">
-      <div class="mini-card">
-        <div class="mini-icon">🔒</div>
-        <div>İcazələrin idarə edilməsi</div>
+      <div class="dots" id="card-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
       </div>
-      <div class="mini-card">
-        <div class="mini-icon">📁</div>
-        <div>Sənədlər</div>
+
+      <div class="section-title">Məlumat paylaşımı</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="mini-icon">🔒</div>
+          <div>İcazələrin idarə edilməsi</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon">📁</div>
+          <div>Sənədlər</div>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div>Könüllü donor olmaq üçün<br />müraciət et!</div>
+        <div class="banner-heart">❤️</div>
+      </div>
+
+      <div class="section-title">Seçilmiş məlumatlarım</div>
+      <div class="selected-card">
+        <div class="plus-circle">+</div>
+        <div>
+          <div class="selected-title">Tez-tez istifadə etdiklərinizi seçin</div>
+          <div class="selected-sub">Ən çox 3 məlumat əlavə edə bilərsiniz</div>
+        </div>
       </div>
     </div>
 
-    <div class="banner">
-      Bağlamalarınızı artıq mygov ilə bəyan edə bilərsiniz<br />
-      <span style="font-size: 12px; opacity: 0.85;">Rahat, sürətli və təhlükəsiz</span>
-    </div>
-
-    <div class="bottom-nav">
-      <div class="active-tab" id="back-to-icon" style="cursor:pointer;">Əsas</div>
-      <div>Xidmətlər</div>
-      <div>QR skan</div>
-      <div>Ödənişlər</div>
-      <div>Daha çox</div>
+    <div class="home-footer">
+      <div class="bottom-nav">
+        <div class="active-tab" id="back-to-icon" style="cursor:pointer;">Əsas</div>
+        <div>Xidmətlər</div>
+        <div>QR skan</div>
+        <div>Ödənişlər</div>
+        <div>Daha çox</div>
+      </div>
     </div>
   </div>
 
@@ -493,7 +756,7 @@
       </div>
       <div class="detail-item">
         <div class="d-label">Doğulduğu tarix</div>
-        <div class="d-value">20.07.2008</div>
+        <div class="d-value">20.07.2009</div>
       </div>
       <div class="detail-item">
         <div class="d-label">Doğulduğu yer</div>
@@ -527,16 +790,62 @@
         <div class="d-label">Gözlərinin rəngi</div>
         <div class="d-value">Qəhvəyi</div>
       </div>
+      <div class="detail-item">
+        <div class="d-label">Boyu</div>
+        <div class="d-value">172</div>
+      </div>
+      <div class="detail-item">
+        <div class="d-label">Ailə vəziyyəti</div>
+        <div class="d-value">Subay</div>
+      </div>
+      <div class="detail-item">
+        <div class="d-label">Hərbi mükəlləfiyyəti</div>
+        <div class="d-value">Hərbi mükəlləfiyyətli</div>
+      </div>
+      <div class="detail-item">
+        <div class="d-label">Vəsiqəni verən orqanın adı</div>
+        <div class="d-value">Asan-Gəncə</div>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="extra-title">Vəsiqə sahibinin imzası</div>
+      <div class="signature-box">
+        <svg viewBox="0 0 180 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M72 16C56 12 38 24 38 40C38 54 54 58 72 52C82 49 88 42 92 34" stroke="#111827" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M88 14L82 58M74 36L104 34" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M103 18L97 56M93 38L122 36" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M62 47C84 44 114 39 144 33" stroke="#111827" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M119 18L113 57C112 63 107 65 103 62" stroke="#111827" stroke-width="2.3" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="extra-card">
+      <div class="d-label">Məlumatı təqdim edən qurum</div>
+      <div class="org-row">
+        <div class="org-badge">🛡️</div>
+        <div class="org-name">Daxili İşlər Nazirliyi</div>
+      </div>
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    // Şəkil hər dəfə seçilməsin deyə buraya işləyən birbaşa şəkil linki (və ya data:image/...) yaz:
     const DEFAULT_PHOTO_URL = "";
 
     const screen1 = document.getElementById("screen-1");
     const screen2 = document.getElementById("screen-2");
     const screen3 = document.getElementById("screen-3");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
 
     function showScreen(target) {
       screen1.classList.remove("active");
@@ -572,12 +881,33 @@
       showScreen(screen3);
     });
 
+    document.getElementById("student-card").addEventListener("click", () => {
+      showToast("Tələbə kartı: Bakalavriat");
+    });
+
     document.getElementById("back-to-home").addEventListener("click", () => {
       showScreen(screen2);
     });
 
     document.getElementById("back-to-icon").addEventListener("click", () => {
       showScreen(screen1);
+    });
+
+    const carousel = document.getElementById("cards-carousel");
+    const dots = document.querySelectorAll("#card-dots .dot");
+    carousel.addEventListener("scroll", () => {
+      const idx = Math.round(carousel.scrollLeft / Math.max(1, carousel.clientWidth));
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {}
+        showToast(`Kopyalandı: ${text}`);
+      });
     });
 
     document.querySelectorAll(".id-photo-input").forEach((input) => {
