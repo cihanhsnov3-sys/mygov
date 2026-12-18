@@ -37,62 +37,247 @@
       display: flex;
     }
 
-    /* 1-Cİ EKRAN: İKON */
+    /* 1-Cİ EKRAN: SPLASH + FACE ID SİMULYASİYASI */
     #screen-1 {
-      background: linear-gradient(160deg, #2b8a9e, #5ca4e6);
+      background: #090b10;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      position: relative;
       padding: 24px;
+      color: #ffffff;
     }
 
-    .ikon-duyme {
-      background: transparent;
-      border: none;
-      cursor: pointer;
+    .splash-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+
+    .splash-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #4f8ef7;
+      display: inline-block;
+    }
+
+    .faceid-hud {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.95);
+      width: 122px;
+      height: 122px;
+      border-radius: 24px;
+      background: rgba(24, 27, 34, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 40;
     }
 
-    .ikon-duyme:active {
-      transform: scale(0.95);
+    .faceid-hud.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
     }
 
-    .ikon-qutu {
-      width: 140px;
-      height: 140px;
+    .faceid-icon {
+      width: 58px;
+      height: 58px;
+      color: #34d399;
+    }
+
+    .faceid-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .faceid-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 50;
+    }
+
+    .faceid-modal-backdrop.show {
+      display: flex;
+    }
+
+    .faceid-modal {
+      width: 100%;
+      max-width: 290px;
+      background: #1d2027;
+      border-radius: 18px;
+      overflow: hidden;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .faceid-modal-body {
+      padding: 20px 16px 16px;
+    }
+
+    .faceid-modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .faceid-modal-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .faceid-modal-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .faceid-modal-btn.primary {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .faceid-modal-btn.secondary {
+      color: #e2e8f0;
+    }
+
+    /* PİN EKRANI */
+    #screen-pin {
+      background: #090b10;
+      color: #ffffff;
+      padding: 36px 24px 28px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pin-top {
+      text-align: center;
+      margin-top: 34px;
+    }
+
+    .pin-welcome {
+      font-size: 17px;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .pin-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 34px;
+    }
+
+    .pin-prompt {
+      font-size: 15px;
+      color: #60a5fa;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      min-height: 20px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
       background: #ffffff;
-      border-radius: 32px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .pin-dot.filled {
+      background: #4f8ef7;
+      transform: scale(1.15);
+    }
+
+    .pin-dots.shake {
+      animation: pinShake 0.35s ease;
+    }
+
+    .pin-dots.shake .pin-dot {
+      background: #f87171;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .pin-error {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #f87171;
+      min-height: 18px;
+    }
+
+    .keypad {
+      width: 100%;
+      max-width: 310px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 20px;
+      margin: 12px auto 16px;
+    }
+
+    .key-btn {
+      height: 64px;
+      border-radius: 18px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 500;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
     }
 
-    .daire {
-      width: 96px;
-      height: 96px;
-      background: #4f8ef7;
-      border-radius: 50%;
+    .key-btn:active {
+      background: rgba(255, 255, 255, 0.12);
     }
 
-    .ikon-yazi {
-      position: relative;
-      z-index: 2;
-      margin-left: -96px;
-      font-size: 26px;
-      font-weight: 800;
-      color: #111827;
-      letter-spacing: -0.5px;
+    .key-btn.action {
+      color: #60a5fa;
+      font-size: 22px;
     }
 
-    .alt-ad {
-      color: #ffffff;
-      font-size: 18px;
+    .pin-forgot {
+      background: transparent;
+      border: none;
+      color: #60a5fa;
+      font-size: 14px;
       font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
     }
 
     /* 2-Cİ EKRAN: ANA SƏHİFƏ */
@@ -155,7 +340,6 @@
       display: none;
     }
 
-    /* KART KARUSELİ */
     .cards-carousel {
       display: flex;
       gap: 12px;
@@ -606,15 +790,72 @@
 </head>
 <body>
 
-  <!-- 1-Cİ EKRAN: İKON -->
+  <!-- 1-Cİ EKRAN: SPLASH + AVTO FACE ID SİMULYASİYASI -->
   <div id="screen-1" class="screen active">
-    <button class="ikon-duyme" id="open-app">
-      <div class="ikon-qutu">
-        <div class="daire"></div>
-        <div class="ikon-yazi">mygov</div>
+    <div class="splash-logo">
+      <span>mygov</span>
+      <span class="splash-dot"></span>
+    </div>
+  </div>
+
+  <!-- FACE ID HUD -->
+  <div class="faceid-hud" id="faceid-hud">
+    <svg class="faceid-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 8H12a4 4 0 0 0-4 4v6" />
+      <path d="M46 8h6a4 4 0 0 1 4 4v6" />
+      <path d="M18 56h-6a4 4 0 0 1-4-4v-6" />
+      <path d="M46 56h6a4 4 0 0 0 4-4v-6" />
+      <circle cx="24" cy="25" r="2.2" fill="currentColor" stroke="none" />
+      <circle cx="40" cy="25" r="2.2" fill="currentColor" stroke="none" />
+      <path d="M32 24v11h-3" />
+      <path d="M22 43c3 4 7 6 10 6s7-2 10-6" />
+    </svg>
+    <div class="faceid-label">Face ID</div>
+  </div>
+
+  <!-- YÜZ TANINAMADI MODALI -->
+  <div class="faceid-modal-backdrop" id="faceid-modal">
+    <div class="faceid-modal">
+      <div class="faceid-modal-body">
+        <div class="faceid-modal-title">Yüz Tanınamadı</div>
+        <div class="faceid-modal-sub">Yenidən yoxlayın və ya PİN kod daxil edin</div>
       </div>
-      <div class="alt-ad">mygov</div>
-    </button>
+      <button class="faceid-modal-btn primary" id="retry-faceid" type="button">Face ID-yi Yenidən Yoxla</button>
+      <button class="faceid-modal-btn secondary" id="cancel-faceid" type="button">PİN ilə davam et</button>
+    </div>
+  </div>
+
+  <!-- PİN KOD EKRANI -->
+  <div id="screen-pin" class="screen">
+    <div class="pin-top">
+      <div class="pin-welcome">Xoş gəldiniz!</div>
+      <div class="pin-name">CİHAN HƏSƏNOV</div>
+      <div class="pin-prompt">PİN kodu daxil edin</div>
+      <div class="pin-dots" id="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div class="pin-error" id="pin-error"></div>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key-btn" data-key="1" type="button">1</button>
+      <button class="key-btn" data-key="2" type="button">2</button>
+      <button class="key-btn" data-key="3" type="button">3</button>
+      <button class="key-btn" data-key="4" type="button">4</button>
+      <button class="key-btn" data-key="5" type="button">5</button>
+      <button class="key-btn" data-key="6" type="button">6</button>
+      <button class="key-btn" data-key="7" type="button">7</button>
+      <button class="key-btn" data-key="8" type="button">8</button>
+      <button class="key-btn" data-key="9" type="button">9</button>
+      <button class="key-btn action" id="pin-faceid" type="button" title="Face ID">◰</button>
+      <button class="key-btn" data-key="0" type="button">0</button>
+      <button class="key-btn action" id="pin-back" type="button" title="Sil">⌫</button>
+    </div>
+
+    <button class="pin-forgot" id="pin-forgot" type="button">PİN kodu unutmusunuz?</button>
   </div>
 
   <!-- 2-Cİ EKRAN: ANA SƏHİFƏ -->
@@ -714,7 +955,7 @@
 
     <div class="home-footer">
       <div class="bottom-nav">
-        <div class="active-tab" id="back-to-icon" style="cursor:pointer;">Əsas</div>
+        <div class="active-tab" id="lock-app" style="cursor:pointer;">Əsas</div>
         <div>Xidmətlər</div>
         <div>QR skan</div>
         <div>Ödənişlər</div>
@@ -834,11 +1075,21 @@
 
   <script>
     const DEFAULT_PHOTO_URL = "";
+    const CORRECT_PIN = "2007";
 
     const screen1 = document.getElementById("screen-1");
+    const screenPin = document.getElementById("screen-pin");
     const screen2 = document.getElementById("screen-2");
     const screen3 = document.getElementById("screen-3");
+    const faceidHud = document.getElementById("faceid-hud");
+    const faceidModal = document.getElementById("faceid-modal");
+    const pinDotsEl = document.getElementById("pin-dots");
+    const pinDots = Array.from(pinDotsEl.querySelectorAll(".pin-dot"));
+    const pinError = document.getElementById("pin-error");
     const toast = document.getElementById("toast");
+
+    let enteredPin = "";
+    let autoSequenceTimer = null;
 
     function showToast(msg) {
       toast.textContent = msg;
@@ -848,12 +1099,96 @@
     }
 
     function showScreen(target) {
-      screen1.classList.remove("active");
-      screen2.classList.remove("active");
-      screen3.classList.remove("active");
+      [screen1, screenPin, screen2, screen3].forEach((s) => s.classList.remove("active"));
       target.classList.add("active");
       window.scrollTo(0, 0);
     }
+
+    function renderPinDots() {
+      pinDots.forEach((dot, i) => dot.classList.toggle("filled", i < enteredPin.length));
+    }
+
+    function resetPin() {
+      enteredPin = "";
+      renderPinDots();
+    }
+
+    function runFaceIdSimulation(showFailModal = true) {
+      clearTimeout(autoSequenceTimer);
+      faceidModal.classList.remove("show");
+      faceidHud.classList.add("show");
+
+      autoSequenceTimer = setTimeout(() => {
+        faceidHud.classList.remove("show");
+        if (showFailModal) {
+          faceidModal.classList.add("show");
+        } else {
+          showScreen(screenPin);
+        }
+      }, 1500);
+    }
+
+    function startIntroSequence() {
+      resetPin();
+      pinError.textContent = "";
+      showScreen(screen1);
+      clearTimeout(autoSequenceTimer);
+      autoSequenceTimer = setTimeout(() => {
+        runFaceIdSimulation(true);
+      }, 850);
+    }
+
+    document.getElementById("retry-faceid").addEventListener("click", () => {
+      runFaceIdSimulation(false);
+    });
+
+    document.getElementById("cancel-faceid").addEventListener("click", () => {
+      faceidModal.classList.remove("show");
+      showScreen(screenPin);
+    });
+
+    document.getElementById("pin-faceid").addEventListener("click", () => {
+      faceidHud.classList.add("show");
+      setTimeout(() => {
+        faceidHud.classList.remove("show");
+        showToast("Face ID uğursuz oldu, PİN daxil edin");
+      }, 1100);
+    });
+
+    document.querySelectorAll("#keypad .key-btn[data-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (enteredPin.length >= 4) return;
+        enteredPin += btn.dataset.key;
+        pinError.textContent = "";
+        renderPinDots();
+
+        if (enteredPin.length === 4) {
+          if (enteredPin === CORRECT_PIN) {
+            setTimeout(() => {
+              resetPin();
+              showScreen(screen2);
+            }, 180);
+          } else {
+            pinDotsEl.classList.add("shake");
+            pinError.textContent = "PİN kod yanlışdır";
+            setTimeout(() => {
+              pinDotsEl.classList.remove("shake");
+              resetPin();
+            }, 420);
+          }
+        }
+      });
+    });
+
+    document.getElementById("pin-back").addEventListener("click", () => {
+      enteredPin = enteredPin.slice(0, -1);
+      pinError.textContent = "";
+      renderPinDots();
+    });
+
+    document.getElementById("pin-forgot").addEventListener("click", () => {
+      showToast("Simulyasiya PİN kodu: 2007");
+    });
 
     function applyPhoto(url) {
       if (!url) return;
@@ -873,10 +1208,6 @@
       applyPhoto(DEFAULT_PHOTO_URL);
     }
 
-    document.getElementById("open-app").addEventListener("click", () => {
-      showScreen(screen2);
-    });
-
     document.getElementById("open-id").addEventListener("click", () => {
       showScreen(screen3);
     });
@@ -889,8 +1220,8 @@
       showScreen(screen2);
     });
 
-    document.getElementById("back-to-icon").addEventListener("click", () => {
-      showScreen(screen1);
+    document.getElementById("lock-app").addEventListener("click", () => {
+      startIntroSequence();
     });
 
     const carousel = document.getElementById("cards-carousel");
@@ -925,6 +1256,8 @@
         reader.readAsDataURL(file);
       });
     });
+
+    startIntroSequence();
   </script>
 
 </body>
