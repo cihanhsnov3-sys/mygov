@@ -1300,11 +1300,10 @@
           <div class="id-card-body">
             <div class="id-card-title">Şəxsiyyət vəsiqəsi</div>
             <div class="id-card-content">
-              <label class="avatar-placeholder" onclick="event.stopPropagation()">
+              <div class="avatar-placeholder">
                 <img class="id-photo-view" src="" alt="Şəkil" />
-                <span class="id-photo-text">Şəkil seç</span>
-                <input type="file" class="id-photo-input" accept="image/*" style="display:none;" />
-              </label>
+                <span class="id-photo-text">Şəkil</span>
+              </div>
               <div class="id-info">
                 <div class="id-label">FİN</div>
                 <div class="id-value secret-val" data-real="7940QF4">7940QF4</div>
@@ -1326,7 +1325,7 @@
             <div class="id-card-content">
               <div class="avatar-placeholder">
                 <img class="id-photo-view" src="" alt="Şəkil" />
-                <span class="id-photo-text">Şəkil seç</span>
+                <span class="id-photo-text">Şəkil</span>
               </div>
               <div class="id-info">
                 <div class="id-label">Soyadı, adı</div>
@@ -1669,7 +1668,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_PHOTO_URL = "";
+    const DEFAULT_PHOTO_URL = "./IMG_1069.jpeg?v=1";
     const CORRECT_PIN = "2007";
 
     const screen1 = document.getElementById("screen-1");
@@ -1796,9 +1795,7 @@
       if (fallback) fallback.style.display = "none";
     }
 
-    const savedPhoto = localStorage.getItem("mygov_id_photo");
-    if (savedPhoto) applyPhoto(savedPhoto);
-    else if (DEFAULT_PHOTO_URL) applyPhoto(DEFAULT_PHOTO_URL);
+    if (DEFAULT_PHOTO_URL) applyPhoto(DEFAULT_PHOTO_URL);
 
     document.getElementById("open-id").addEventListener("click", () => showScreen(screen3));
     document.getElementById("student-card").addEventListener("click", () => showToast("Tələbə kartı: Bakalavriat"));
@@ -1886,19 +1883,6 @@
         const text = btn.dataset.copy;
         try { await navigator.clipboard.writeText(text); } catch (_) {}
         showToast(`Kopyalandı: ${text}`);
-      });
-    });
-
-    document.querySelectorAll(".id-photo-input").forEach((input) => {
-      input.addEventListener("change", (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try { localStorage.setItem("mygov_id_photo", reader.result); } catch (_) {}
-          applyPhoto(reader.result);
-        };
-        reader.readAsDataURL(file);
       });
     });
 
